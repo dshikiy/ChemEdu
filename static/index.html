@@ -1,0 +1,3060 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChemEdu — Химияны көңілді үйрен!</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* ===============================
+           ЖАЛПЫ СТИЛЬДЕР
+        =============================== */
+        
+         :root {
+            --primary: #4a6bff;
+            --primary-dark: #3a56e0;
+            --secondary: #00c9ff;
+            --accent: #ff6b8b;
+            --light: #f8faff;
+            --dark: #2d3748;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --gray: #9ca3af;
+            --card-bg: #ffffff;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --radius: 20px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #f5f7ff 0%, #e3e9ff 100%);
+            color: var(--dark);
+            min-height: 100vh;
+            line-height: 1.7;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /* ===============================
+           НАВИГАЦИЯ
+        =============================== */
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 18px 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            background: rgba(74, 107, 255, 0.95);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .logo:hover {
+            transform: scale(1.05);
+        }
+        
+        .logo-icon {
+            font-size: 32px;
+            color: white;
+            background: rgba(255, 255, 255, 0.2);
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .logo h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 26px;
+            font-weight: 700;
+            color: white;
+            margin: 0;
+            line-height: 1.2;
+        }
+        
+        .logo p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 12px;
+            margin: 0;
+        }
+        
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            padding: 10px 20px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        nav a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: white;
+            transition: width 0.3s ease;
+        }
+        
+        nav a:hover::before {
+            width: 100%;
+        }
+        
+        nav a.active {
+            background: rgba(255, 255, 255, 0.15);
+        }
+        /* ===============================
+           АУТЕНТИФИКАЦИЯ
+        =============================== */
+        
+        .auth-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .btn-auth {
+            padding: 10px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 15px;
+        }
+        
+        .btn-login {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .btn-register {
+            background: white;
+            color: var(--primary);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-auth:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: white;
+        }
+        
+        .user-avatar {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 20px;
+            cursor: pointer;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            transition: transform 0.3s ease;
+        }
+        
+        .user-avatar:hover {
+            transform: scale(1.1);
+        }
+        
+        .user-info {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+        
+        .user-name {
+            font-weight: 600;
+            font-size: 16px;
+        }
+        
+        .user-level {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.8);
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2px 8px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+        /* ===============================
+           ГЕРОЙ СЕКЦИЯСЫ
+        =============================== */
+        
+        .hero-section {
+            padding: 100px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(74, 107, 255, 0.1) 0%, rgba(0, 201, 255, 0.1) 100%);
+            z-index: -1;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.7));
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius);
+            padding: 60px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero-image {
+            max-width: 100%;
+            height: 350px;
+            object-fit: contain;
+            margin-bottom: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            transition: transform 0.5s ease;
+        }
+        
+        .hero-image:hover {
+            transform: scale(1.02);
+        }
+        
+        .hero-title {
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+        
+        .hero-subtitle {
+            font-size: 20px;
+            color: #4b5563;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+        }
+        
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 50px;
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-number {
+            font-size: 40px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: #64748b;
+            font-weight: 600;
+        }
+        /* ===============================
+           БАТЫРМАЛАР
+        =============================== */
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px 32px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            box-shadow: 0 8px 20px rgba(74, 107, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(74, 107, 255, 0.4);
+        }
+        
+        .btn i {
+            font-size: 18px;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            box-shadow: none;
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        /* ===============================
+           ПЕРИОДТЫҚ ЖҮЙЕ
+        =============================== */
+        
+        .section-title {
+            text-align: center;
+            font-size: 42px;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 5px;
+        }
+        
+        .periodic-section {
+            padding: 80px 0;
+        }
+        
+        .periodic-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+        
+        .search-box {
+            flex: 1;
+            max-width: 400px;
+            position: relative;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 15px 20px 15px 50px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(74, 107, 255, 0.1);
+        }
+        
+        .search-box i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+        }
+        
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .filter-btn {
+            padding: 10px 20px;
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #4b5563;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        #periodicGrid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .element-card {
+            background: white;
+            border-radius: 18px;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: all 0.4s ease;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .element-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+        
+        .element-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            border-color: var(--primary);
+        }
+        
+        .element-number {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            font-size: 14px;
+            color: var(--gray);
+            font-weight: 700;
+            background: #f8fafc;
+            padding: 5px 10px;
+            border-radius: 20px;
+        }
+        
+        .element-symbol {
+            font-size: 36px;
+            color: var(--primary);
+            font-weight: 800;
+            margin: 15px 0 10px;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .element-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+        
+        .element-category {
+            font-size: 14px;
+            color: #6b7280;
+            font-weight: 600;
+            padding: 5px 12px;
+            background: #f3f4f6;
+            border-radius: 20px;
+            display: inline-block;
+        }
+        /* ===============================
+           ЭЛЕМЕНТ МОДАЛЫ
+        =============================== */
+        
+        .element-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .element-modal-content {
+            background: white;
+            border-radius: 25px;
+            width: 100%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+            animation: modalSlide 0.4s ease;
+        }
+        
+        .element-modal-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 30px;
+            color: white;
+            border-radius: 25px 25px 0 0;
+        }
+        
+        .element-modal-body {
+            padding: 40px;
+        }
+        
+        .element-detail-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .detail-card {
+            background: #f8fafc;
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid var(--primary);
+        }
+        
+        .detail-card h4 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        /* ===============================
+           ТЕОРИЯ СЕКЦИЯСЫ
+        =============================== */
+        
+        .theory-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #f8faff 0%, #f0f4ff 100%);
+        }
+        
+        .theory-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 40px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+        
+        .theory-tab {
+            padding: 15px 30px;
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #4b5563;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+        }
+        
+        .theory-tab.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .theory-content {
+            background: white;
+            border-radius: 25px;
+            padding: 50px;
+            box-shadow: var(--shadow);
+        }
+        
+        .theory-card {
+            background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            border: 1px solid #e5e7eb;
+        }
+        
+        .theory-card h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+        
+        .formula-box {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px dashed #e5e7eb;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 18px;
+            color: var(--dark);
+        }
+        /* ===============================
+           ТЕСТ СЕКЦИЯСЫ
+        =============================== */
+        
+        .test-section {
+            padding: 80px 0;
+        }
+        
+        .test-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .test-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .test-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+        }
+        
+        .test-card i {
+            font-size: 50px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .test-card h3 {
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        .test-card p {
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+        /* ТЕСТ СҰРАҚТАРЫ УШҢН СТИЛЬДЕР */
+        
+        .test-questions-container {
+            background: white;
+            border-radius: 25px;
+            padding: 40px;
+            margin-top: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            display: none;
+        }
+        
+        .test-question-item {
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid #f1f5f9;
+        }
+        
+        .test-question-item:last-child {
+            border-bottom: none;
+        }
+        
+        .question-text {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 25px;
+        }
+        
+        .question-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .question-option {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .question-option:hover {
+            background: #e2e8f0;
+            transform: translateY(-3px);
+        }
+        
+        .question-option.selected {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary-dark);
+        }
+        
+        .option-letter {
+            width: 40px;
+            height: 40px;
+            background: white;
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        .question-option.selected .option-letter {
+            background: white;
+            color: var(--primary);
+        }
+        
+        .test-submit-container {
+            margin-top: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            color: white;
+            text-align: center;
+        }
+        
+        .test-submit-title {
+            font-size: 28px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .test-submit-description {
+            margin-bottom: 30px;
+            font-size: 18px;
+            opacity: 0.9;
+        }
+        
+        .test-submit-btn {
+            background: white;
+            color: var(--primary);
+            border: none;
+            padding: 18px 50px;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .test-submit-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .test-submit-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .test-submit-btn:disabled:hover {
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .quiz-container {
+            background: white;
+            border-radius: 25px;
+            padding: 50px;
+            box-shadow: var(--shadow);
+            display: none;
+        }
+        
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f1f5f9;
+        }
+        
+        .quiz-progress {
+            width: 100%;
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 4px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        
+        .quiz-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        .quiz-question {
+            background: #f8fafc;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .quiz-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        
+        @media (max-width: 768px) {
+            .quiz-options {
+                grid-template-columns: 1fr;
+            }
+        }
+        /* ===============================
+           ПРОФИЛЬ СЕКЦИЯСЫ
+        =============================== */
+        
+        .profile-section {
+            padding: 80px 0;
+        }
+        
+        .profile-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 25px 25px 0 0;
+            padding: 50px 40px;
+            color: white;
+            margin-bottom: -50px;
+            position: relative;
+        }
+        
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 50px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            border: 5px solid white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .profile-body {
+            background: white;
+            border-radius: 25px;
+            padding: 80px 40px 40px;
+            box-shadow: var(--shadow);
+        }
+        
+        .profile-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .stat-item {
+            background: #f8fafc;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .stat-item:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+        
+        .stat-value {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            color: #64748b;
+            font-weight: 600;
+        }
+        
+        .profile-chart {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+        }
+        /* ===============================
+           МОДАЛ ТЕРЕЗЕЛЕР
+        =============================== */
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 25px;
+            width: 90%;
+            max-width: 500px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+            animation: modalSlide 0.4s ease;
+        }
+        
+        @keyframes modalSlide {
+            from {
+                transform: translateY(-50px) scale(0.9);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+        }
+        
+        .modal-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 30px;
+            color: white;
+            text-align: center;
+        }
+        
+        .modal-body {
+            padding: 40px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 15px;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            font-family: 'Nunito', sans-serif;
+            background: #f8fafc;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(74, 107, 255, 0.1);
+        }
+        /* ===============================
+           ФУТЕР
+        =============================== */
+        
+        footer {
+            background: linear-gradient(135deg, var(--dark), #1e293b);
+            color: white;
+            padding: 80px 0 30px;
+            margin-top: 100px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-logo {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .footer-description {
+            color: #cbd5e1;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-link {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-link:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .footer-links h4 {
+            font-size: 20px;
+            margin-bottom: 25px;
+            color: white;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-links h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--primary);
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+        
+        .footer-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #475569;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+        /* ===============================
+           АДАПТИВТІК ДИЗАЙН
+        =============================== */
+        
+        @media (max-width: 1200px) {
+            .hero-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .hero {
+                padding: 40px 20px;
+            }
+            .hero-title {
+                font-size: 36px;
+            }
+            .section-title {
+                font-size: 32px;
+            }
+            .element-card {
+                padding: 20px 15px;
+            }
+            .modal-content {
+                width: 95%;
+            }
+            .profile-header {
+                padding: 40px 20px;
+            }
+            .profile-body {
+                padding: 60px 20px 30px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-stats {
+                grid-template-columns: 1fr;
+            }
+            .test-cards {
+                grid-template-columns: 1fr;
+            }
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        /* ===============================
+           АНИМАЦИЯЛАР
+        =============================== */
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease;
+        }
+        
+        .slide-up {
+            animation: slideUp 0.6s ease;
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(74, 107, 255, 0.4);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(74, 107, 255, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(74, 107, 255, 0);
+            }
+        }
+        /* ===============================
+           ХИМИЯ ТЕМАСЫ
+        =============================== */
+        
+        .chemistry-element {
+            position: relative;
+        }
+        
+        .chemistry-element::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(74, 107, 255, 0.1) 0%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: -1;
+        }
+        
+        .molecule-decoration {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(0, 201, 255, 0.05) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 20s infinite linear;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: rotate(0deg) translateX(50px) rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg) translateX(50px) rotate(-360deg);
+            }
+        }
+        /* ===============================
+           НОТИФИКАЦИЯЛАР
+        =============================== */
+        
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 3000;
+            transform: translateX(120%);
+            transition: transform 0.4s ease;
+            border-left: 5px solid var(--success);
+            max-width: 400px;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .notification-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--success);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+        }
+        /* ===============================
+           ЖҮКТЕУ АНИМАЦИЯСЫ
+        =============================== */
+        
+        .loader {
+            display: none;
+            text-align: center;
+            padding: 50px;
+        }
+        
+        .loader i {
+            font-size: 60px;
+            color: var(--primary);
+            margin-bottom: 20px;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+        /* ===============================
+           КАРТАЛАР ГРАДИЕНТТЕРІ
+        =============================== */
+        
+        .gradient-1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .gradient-2 {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        
+        .gradient-3 {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        
+        .gradient-4 {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+        
+        .gradient-5 {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+        /* ===============================
+           ЭФФЕКТТЕР
+        =============================== */
+        
+        .hover-glow:hover {
+            box-shadow: 0 0 30px rgba(74, 107, 255, 0.3);
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ХЕДЕР -->
+    <header>
+        <div class="container nav-container">
+            <div class="logo" onclick="showPage('main')">
+                <div class="logo-icon">
+                    <i class="fas fa-atom"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>ChemEdu</h1>
+                    <p>Химияны оңай үйрен!</p>
+                </div>
+            </div>
+
+            <nav>
+                <div class="nav-links">
+                    <a href="#" onclick="showPage('main')" class="active"><i class="fas fa-home"></i> Басты бет</a>
+                    <a href="#" onclick="showPage('periodic')"><i class="fas fa-table"></i> Элементтер</a>
+                    <a href="#" onclick="showPage('theory')"><i class="fas fa-book-open"></i> Теория</a>
+                    <a href="#" onclick="showPage('tests')"><i class="fas fa-graduation-cap"></i> Тесттер</a>
+                    <a href="#" onclick="showPage('profile')"><i class="fas fa-user-graduate"></i> Профиль</a>
+                </div>
+            </nav>
+
+            <div class="auth-section">
+                <div class="auth-buttons" id="authButtons">
+                    <button class="btn-auth btn-login" onclick="openModal('loginModal')">
+                        <i class="fas fa-sign-in-alt"></i> Кіру
+                    </button>
+                    <button class="btn-auth btn-register" onclick="openModal('registerModal')">
+                        <i class="fas fa-user-plus"></i> Тіркелу
+                    </button>
+                </div>
+
+                <div class="user-menu" id="userMenu" style="display: none;">
+                    <div class="user-info">
+                        <span class="user-name" id="userName">Қонақ</span>
+                        <span class="user-level" id="userLevel">Бастаушы</span>
+                    </div>
+                    <div class="user-avatar" id="userAvatar" onclick="showPage('profile')">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <button class="btn-auth btn-login" onclick="logout()" style="padding: 8px 15px;">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- НОТИФИКАЦИЯ -->
+    <div class="notification" id="notification">
+        <div class="notification-icon">
+            <i class="fas fa-check"></i>
+        </div>
+        <div>
+            <p id="notificationText">Хабарлама мәтіні</p>
+        </div>
+    </div>
+
+    <!-- МОДАЛ ТЕРЕЗЕЛЕР -->
+    <!-- Кіру модалы -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('loginModal')">&times;</button>
+            <div class="modal-header">
+                <h2><i class="fas fa-sign-in-alt"></i> Кіру</h2>
+                <p>Аккаунтыңызға кіріңіз</p>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="loginEmail"><i class="fas fa-envelope"></i> Электрондық пошта</label>
+                    <input type="email" id="loginEmail" class="form-control" placeholder="email@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword"><i class="fas fa-lock"></i> Құпия сөз</label>
+                    <input type="password" id="loginPassword" class="form-control" placeholder="Құпия сөз">
+                </div>
+                <button class="btn btn-modal" onclick="login()">
+                    <i class="fas fa-sign-in-alt"></i> Кіру
+                </button>
+                <div class="form-footer" style="text-align: center; margin-top: 20px; color: #64748b;">
+                    Аккаунтыңыз жоқ па? <a href="#" onclick="switchToRegister()" style="color: var(--primary); font-weight: 600;">Тіркелу</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Тіркелу модалы -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('registerModal')">&times;</button>
+            <div class="modal-header">
+                <h2><i class="fas fa-user-plus"></i> Тіркелу</h2>
+                <p>Жаңа аккаунт құрыңыз</p>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="registerName"><i class="fas fa-user"></i> Аты-жөні</label>
+                    <input type="text" id="registerName" class="form-control" placeholder="Атыңызды енгізіңіз">
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail"><i class="fas fa-envelope"></i> Электрондық пошта</label>
+                    <input type="email" id="registerEmail" class="form-control" placeholder="email@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword"><i class="fas fa-lock"></i> Құпия сөз</label>
+                    <input type="password" id="registerPassword" class="form-control" placeholder="Кемінде 6 таңба">
+                </div>
+                <div class="form-group">
+                    <label for="registerConfirmPassword"><i class="fas fa-lock"></i> Құпия сөзді қайталаңыз</label>
+                    <input type="password" id="registerConfirmPassword" class="form-control" placeholder="Құпия сөзді қайта енгізіңіз">
+                </div>
+                <button class="btn btn-modal" onclick="register()">
+                    <i class="fas fa-user-plus"></i> Тіркелу
+                </button>
+                <div class="form-footer" style="text-align: center; margin-top: 20px; color: #64748b;">
+                    Аккаунтыңыз бар ма? <a href="#" onclick="switchToLogin()" style="color: var(--primary); font-weight: 600;">Кіру</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Элемент модалы -->
+    <div class="element-modal" id="elementModal">
+        <div class="element-modal-content">
+            <div class="element-modal-header">
+                <button class="close-modal" onclick="closeModal('elementModal')" style="position: absolute; top: 20px; right: 20px; background: none; border: none; color: white; font-size: 24px; cursor: pointer;">&times;</button>
+                <h2 id="modalElementName">Элемент атауы</h2>
+                <p id="modalElementSymbol">Символ</p>
+            </div>
+            <div class="element-modal-body">
+                <div class="element-detail-grid" id="elementDetails">
+                    <!-- Детальдар мұнда көрсетіледі -->
+                </div>
+                <div class="element-description" id="modalElementDesc">
+                    <!-- Сипаттама мұнда көрсетіледі -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- НЕГІЗГІ МАЗМҰН -->
+    <main>
+        <!-- БАСТЫ БЕТ -->
+        <section id="mainPage" class="hero-section">
+            <div class="hero-background"></div>
+            <div class="container">
+                <div class="hero fade-in">
+                    <div class="hero-content">
+                        <img src="https://www.krainaz.org/images/202009ru/beginning-of-chemistry.jpg" alt="Химия әлемі" class="hero-image">
+                        <h1 class="hero-title">Химия — ғажайып әлемге саяхат!</h1>
+                        <p class="hero-subtitle">
+                            Біздің платформада химияны оңай, қызықты және тиімді түрде үйреніңіз. 120+ химиялық элемент, теориялық материалдар, практикалық тапсырмалар және біліміңізді тексеруге арналған тесттер.
+                        </p>
+                        <div class="btn-group">
+                            <button class="btn" onclick="showPage('periodic')">
+                                <i class="fas fa-play"></i> Қазір бастау
+                            </button>
+                            <button class="btn btn-outline" onclick="showPage('theory')">
+                                <i class="fas fa-book"></i> Теорияны оқу
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="hero-stats">
+                        <div class="stat-card">
+                            <div class="stat-number">120+</div>
+                            <div class="stat-label">Химиялық элементтер</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">50+</div>
+                            <div class="stat-label">Теориялық тақырыптар</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">500+</div>
+                            <div class="stat-label">Тест сұрақтары</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">24/7</div>
+                            <div class="stat-label">Қолдау қызметі</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ЭЛЕМЕНТТЕР БЕТІ -->
+        <section id="periodicPage" class="periodic-section" style="display: none;">
+            <div class="container">
+                <h2 class="section-title">Периодтық элементтер жүйесі</h2>
+
+                <div class="periodic-controls">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchElements" placeholder="Элементті іздеу...">
+                    </div>
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" onclick="filterElements('all')">Барлығы</button>
+                        <button class="filter-btn" onclick="filterElements('metal')">Металдар</button>
+                        <button class="filter-btn" onclick="filterElements('nonmetal')">Бейметалдар</button>
+                        <button class="filter-btn" onclick="filterElements('gas')">Газдар</button>
+                    </div>
+                </div>
+
+                <div class="loader" id="elementsLoader">
+                    <i class="fas fa-atom fa-spin"></i>
+                    <p>Элементтер жүктелуде...</p>
+                </div>
+
+                <div id="periodicGrid">
+                    <!-- Элементтер мұнда көрсетіледі -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ТЕОРИЯ БЕТІ -->
+        <section id="theoryPage" class="theory-section" style="display: none;">
+            <div class="container">
+                <h2 class="section-title">Химия теориясы</h2>
+
+                <div class="theory-tabs">
+                    <button class="theory-tab active" onclick="showTheory('basic')">Негізгі ұғымдар</button>
+                    <button class="theory-tab" onclick="showTheory('atoms')">Атом құрылымы</button>
+                    <button class="theory-tab" onclick="showTheory('bonds')">Химиялық байланыстар</button>
+                    <button class="theory-tab" onclick="showTheory('reactions')">Реакциялар</button>
+                    <button class="theory-tab" onclick="showTheory('organic')">Органикалық химия</button>
+                </div>
+
+                <div class="theory-content" id="theoryContent">
+                    <!-- Теориялық мазмұн мұнда көрсетіледі -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ТЕСТ БЕТІ -->
+        <section id="testPage" class="test-section" style="display: none;">
+            <div class="container">
+                <h2 class="section-title">Біліміңізді тексеріңіз</h2>
+
+                <div class="test-cards">
+                    <div class="test-card">
+                        <i class="fas fa-seedling"></i>
+                        <h3>Бастапқы деңгей</h3>
+                        <p>Негізгі химиялық ұғымдар бойынша тест</p>
+                        <button class="btn" onclick="showTest('easy')">Бастау</button>
+                    </div>
+
+                    <div class="test-card">
+                        <i class="fas fa-balance-scale"></i>
+                        <h3>Орташа деңгей</h3>
+                        <p>Орташа қиындықтағы химия бойынша тест</p>
+                        <button class="btn" onclick="showTest('medium')">Бастау</button>
+                    </div>
+
+                    <div class="test-card">
+                        <i class="fas fa-fire"></i>
+                        <h3>Күрделі деңгей</h3>
+                        <p>Күрделі химиялық есептер бойынша тест</p>
+                        <button class="btn" onclick="showTest('hard')">Бастау</button>
+                    </div>
+                </div>
+
+                <!-- ТЕСТ СҰРАҚТАРЫ КОНТЕЙНЕРІ -->
+                <div id="testQuestionsContainer" class="test-questions-container">
+                    <!-- Тест сұрақтары мұнда көрсетіледі -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ПРОФИЛЬ БЕТІ -->
+        <section id="profilePage" class="profile-section" style="display: none;">
+            <div class="container">
+                <div class="profile-header">
+                    <div class="profile-avatar" id="profileAvatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h2 id="profileUserName">Қонақ</h2>
+                    <p id="profileUserEmail">Тіркелмеген пайдаланушы</p>
+                </div>
+
+                <div class="profile-body">
+                    <div class="profile-stats" id="profileStats">
+                        <!-- Статистика мұнда көрсетіледі -->
+                    </div>
+
+                    <div class="profile-chart">
+                        <canvas id="progressChart"></canvas>
+                    </div>
+
+                    <div class="recent-activity" id="recentActivity">
+                        <!-- Соңғы белсенділік мұнда көрсетіледі -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ФУТЕР -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="footer-logo">ChemEdu</div>
+                    <p class="footer-description">
+                        Біз химияны барлыққа қолжетімді етуге тырысамыз. Біздің платформада химияны оңай, қызықты және тиімді түрде үйреніңіз.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-telegram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Бөлімдер</h4>
+                    <ul>
+                        <li><a href="#" onclick="showPage('main')"><i class="fas fa-arrow-right"></i> Басты бет</a></li>
+                        <li><a href="#" onclick="showPage('periodic')"><i class="fas fa-arrow-right"></i> Элементтер</a></li>
+                        <li><a href="#" onclick="showPage('theory')"><i class="fas fa-arrow-right"></i> Теория</a></li>
+                        <li><a href="#" onclick="showPage('tests')"><i class="fas fa-arrow-right"></i> Тесттер</a></li>
+                        <li><a href="#" onclick="showPage('profile')"><i class="fas fa-arrow-right"></i> Профиль</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Байланыс</h4>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-envelope"></i> info@chemedu.kz</a></li>
+                        <li><a href="#"><i class="fas fa-phone"></i> +7 (777) 123-45-67</a></li>
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> Алматы, Қазақстан</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                &copy; 2024 ChemEdu. Барлық құқықтар қорғалған. | Химия — біздің болашағымыз!
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ===============================
+        // БАСТАПҚЫ АЙНЫМАЛЫЛАР
+        // ===============================
+        const API_BASE_URL = 'http://127.0.0.1:5000/api';
+        let currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
+        let currentToken = localStorage.getItem('token') || null;
+        let allElements = [];
+        let currentQuiz = null;
+        let userProgress = JSON.parse(localStorage.getItem('userProgress')) || {
+            elementsStudied: [],
+            quizScores: [],
+            totalPoints: 0
+        };
+
+        // ===============================
+        // НОТИФИКАЦИЯ ЖҮЙЕСІ
+        // ===============================
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            const text = document.getElementById('notificationText');
+
+            notification.style.borderLeftColor = type === 'success' ? '#10b981' :
+                type === 'error' ? '#ef4444' :
+                type === 'warning' ? '#f59e0b' : '#4a6bff';
+
+            text.textContent = message;
+            notification.classList.add('show');
+
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // ===============================
+        // БЕТ АУЫСТЫРУ
+        // ===============================
+        function showPage(page) {
+            // Барлық беттерді жасыру
+            const pages = ['mainPage', 'periodicPage', 'theoryPage', 'testPage', 'profilePage'];
+            pages.forEach(p => {
+                document.getElementById(p).style.display = 'none';
+            });
+
+            // Навигацияны жаңарту
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+            });
+
+            // Таңдалған бетті көрсету
+            const pageElement = document.getElementById(page + 'Page');
+            if (pageElement) {
+                pageElement.style.display = 'block';
+
+                // Навигацияны белгілеу
+                document.querySelector(`a[onclick*="${page}"]`).classList.add('active');
+
+                // Әр бет үшін арнайы функциялар
+                switch (page) {
+                    case 'main':
+                        loadMainPage();
+                        break;
+                    case 'periodic':
+                        loadPeriodicTable();
+                        break;
+                    case 'theory':
+                        loadTheoryContent();
+                        break;
+                    case 'tests':
+                        loadTestPage();
+                        break;
+                    case 'profile':
+                        loadProfilePage();
+                        break;
+                }
+            }
+
+            // Жоғарғы жаққа айналу
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // ===============================
+        // МОДАЛ ТЕРЕЗЕЛЕР
+        // ===============================
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function switchToRegister() {
+            closeModal('loginModal');
+            setTimeout(() => openModal('registerModal'), 300);
+        }
+
+        function switchToLogin() {
+            closeModal('registerModal');
+            setTimeout(() => openModal('loginModal'), 300);
+        }
+
+        // ===============================
+        // АУТЕНТИФИКАЦИЯ
+        // ===============================
+        function register() {
+            const name = document.getElementById('registerName').value.trim();
+            const email = document.getElementById('registerEmail').value.trim();
+            const password = document.getElementById('registerPassword').value.trim();
+            const confirmPassword = document.getElementById('registerConfirmPassword').value.trim();
+
+            // Валидация
+            if (!name || !email || !password || !confirmPassword) {
+                showNotification('Барлық өрістерді толтырыңыз!', 'error');
+                return;
+            }
+
+            if (password.length < 6) {
+                showNotification('Құпия сөз кемінде 6 таңбадан тұруы керек!', 'error');
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                showNotification('Құпия сөздер сәйкес келмейді!', 'error');
+                return;
+            }
+
+            // Жергілікті сақтау
+            const newUser = {
+                id: Date.now(),
+                name: name,
+                email: email,
+                password: password,
+                createdAt: new Date().toISOString(),
+                level: 'Бастаушы',
+                points: 0,
+                achievements: []
+            };
+
+            currentUser = newUser;
+            localStorage.setItem('currentUser', JSON.stringify(newUser));
+            localStorage.setItem('token', 'local-token-' + Date.now());
+
+            closeModal('registerModal');
+            updateAuthUI();
+            showNotification(name + ' қош келдіңіз!', 'success');
+            showPage('profile');
+        }
+
+        function login() {
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value.trim();
+
+            // Жергілікті тест пайдаланушылары
+            const testUsers = [{
+                email: 'admin@chemedu.kz',
+                password: 'admin123',
+                name: 'Админ',
+                level: 'Администратор'
+            }, {
+                email: 'student@example.com',
+                password: 'student123',
+                name: 'Студент',
+                level: 'Орта деңгей'
+            }];
+
+            const user = testUsers.find(u => u.email === email && u.password === password);
+
+            if (user) {
+                currentUser = {
+                    id: Date.now(),
+                    name: user.name,
+                    email: user.email,
+                    level: user.level,
+                    points: 1000,
+                    achievements: ['Активті пайдаланушы', 'Тест шебері']
+                };
+
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                localStorage.setItem('token', 'test-token-' + Date.now());
+
+                closeModal('loginModal');
+                updateAuthUI();
+                showNotification(user.name + ' қош келдіңіз!', 'success');
+                showPage('profile');
+            } else {
+                showNotification('Қате электрондық пошта немесе құпия сөз!', 'error');
+            }
+        }
+
+        function logout() {
+            currentUser = null;
+            currentToken = null;
+            localStorage.removeItem('currentUser');
+            localStorage.removeItem('token');
+            updateAuthUI();
+            showNotification('Сәтті шықтыңыз!', 'success');
+            showPage('main');
+        }
+
+        function updateAuthUI() {
+            const authButtons = document.getElementById('authButtons');
+            const userMenu = document.getElementById('userMenu');
+            const userName = document.getElementById('userName');
+            const userLevel = document.getElementById('userLevel');
+
+            if (currentUser) {
+                authButtons.style.display = 'none';
+                userMenu.style.display = 'flex';
+                userName.textContent = currentUser.name;
+                userLevel.textContent = currentUser.level || 'Бастаушы';
+            } else {
+                authButtons.style.display = 'flex';
+                userMenu.style.display = 'none';
+            }
+        }
+
+        // ===============================
+        // БАСТЫ БЕТ
+        // ===============================
+        function loadMainPage() {
+            // Статистиканы жаңарту
+            updateGlobalStats();
+        }
+
+        function updateGlobalStats() {
+            // Статистиканы көрсету
+            const stats = document.querySelectorAll('.stat-number');
+            if (stats.length >= 4) {
+                stats[0].textContent = '120+';
+                stats[1].textContent = '50+';
+                stats[2].textContent = '500+';
+                stats[3].textContent = '24/7';
+            }
+        }
+
+        // ===============================
+        // ЭЛЕМЕНТТЕР ЖҮЙЕСІ
+        // ===============================
+        const chemistryElements = [{
+            id: 1,
+            number: 1,
+            symbol: 'H',
+            name: 'Сутек',
+            name_en: 'Hydrogen',
+            category: 'Бейметал',
+            group: 1,
+            period: 1,
+            atomic_mass: 1.008,
+            density: 0.0899,
+            melting_point: -259.16,
+            boiling_point: -252.87,
+            description: 'Сутек — ең жеңіл химиялық элемент. Ол барлық органикалық қосылыстардың құрамдас бөлігі. Күнде термоядролық реакциялардың негізгі өнімі.',
+            electron_config: '1s¹',
+            discovered: 1766,
+            discoverer: 'Генри Кавендиш'
+        }, {
+            id: 2,
+            number: 2,
+            symbol: 'He',
+            name: 'Гелий',
+            name_en: 'Helium',
+            category: 'Инертті газ',
+            group: 18,
+            period: 1,
+            atomic_mass: 4.0026,
+            density: 0.1785,
+            melting_point: -272.2,
+            boiling_point: -268.93,
+            description: 'Гелий — инертті газ, Күнде көп мөлшерде кездеседі. Жер бетіндегі ең жеңіл газдардың бірі.',
+            electron_config: '1s²',
+            discovered: 1868,
+            discoverer: 'Пьер Жансен'
+        }, {
+            id: 3,
+            number: 3,
+            symbol: 'Li',
+            name: 'Литий',
+            name_en: 'Lithium',
+            category: 'Сілтілік метал',
+            group: 1,
+            period: 2,
+            atomic_mass: 6.94,
+            density: 0.534,
+            melting_point: 180.54,
+            boiling_point: 1342,
+            description: 'Литий — ең жеңіл металл, литий-ионды аккумуляторлардың негізгі құрамдас бөлігі.',
+            electron_config: '[He] 2s¹',
+            discovered: 1817,
+            discoverer: 'Йохан Арфведсон'
+        }, {
+            id: 6,
+            number: 6,
+            symbol: 'C',
+            name: 'Көміртек',
+            name_en: 'Carbon',
+            category: 'Бейметал',
+            group: 14,
+            period: 2,
+            atomic_mass: 12.011,
+            density: 2.267,
+            melting_point: 3550,
+            boiling_point: 4827,
+            description: 'Көміртек — тіршіліктің негізі, органикалық химияның негізгі элементі.',
+            electron_config: '[He] 2s² 2p²',
+            discovered: 'Байырғы заман',
+            discoverer: 'Белгісіз'
+        }, {
+            id: 8,
+            number: 8,
+            symbol: 'O',
+            name: 'Оттек',
+            name_en: 'Oxygen',
+            category: 'Бейметал',
+            group: 16,
+            period: 2,
+            atomic_mass: 15.999,
+            density: 1.429,
+            melting_point: -218.79,
+            boiling_point: -182.95,
+            description: 'Оттек — атмосфераның 21% құрайды, тыныс алу үшін қажет.',
+            electron_config: '[He] 2s² 2p⁴',
+            discovered: 1774,
+            discoverer: 'Джозеф Пристли'
+        }, {
+            id: 11,
+            number: 11,
+            symbol: 'Na',
+            name: 'Натрий',
+            name_en: 'Sodium',
+            category: 'Сілтілік метал',
+            group: 1,
+            period: 3,
+            atomic_mass: 22.990,
+            density: 0.968,
+            melting_point: 97.72,
+            boiling_point: 883,
+            description: 'Натрий — сілтілік металл, тұздың негізгі құрамдас бөлігі.',
+            electron_config: '[Ne] 3s¹',
+            discovered: 1807,
+            discoverer: 'Хамфри Дэви'
+        }, {
+            id: 17,
+            number: 17,
+            symbol: 'Cl',
+            name: 'Хлор',
+            name_en: 'Chlorine',
+            category: 'Галоген',
+            group: 17,
+            period: 3,
+            atomic_mass: 35.45,
+            density: 3.214,
+            melting_point: -101.5,
+            boiling_point: -34.04,
+            description: 'Хлор — дезинфекциялау үшін қолданылатын галоген.',
+            electron_config: '[Ne] 3s² 3p⁵',
+            discovered: 1774,
+            discoverer: 'Карл Вильгельм Шееле'
+        }, {
+            id: 26,
+            number: 26,
+            symbol: 'Fe',
+            name: 'Темір',
+            name_en: 'Iron',
+            category: 'Көшпелі метал',
+            group: 8,
+            period: 4,
+            atomic_mass: 55.845,
+            density: 7.874,
+            melting_point: 1538,
+            boiling_point: 2862,
+            description: 'Темір — ең кең таралған металл, құрылыста қолданылады.',
+            electron_config: '[Ar] 4s² 3d⁶',
+            discovered: 'Байырғы заман',
+            discoverer: 'Белгісіз'
+        }, {
+            id: 29,
+            number: 29,
+            symbol: 'Cu',
+            name: 'Мыс',
+            name_en: 'Copper',
+            category: 'Көшпелі метал',
+            group: 11,
+            period: 4,
+            atomic_mass: 63.546,
+            density: 8.96,
+            melting_point: 1084.62,
+            boiling_point: 2562,
+            description: 'Мыс — жақсы электр өткізгіш, электр сымдарында қолданылады.',
+            electron_config: '[Ar] 4s¹ 3d¹⁰',
+            discovered: 'Байырғы заман',
+            discoverer: 'Белгісіз'
+        }, {
+            id: 79,
+            number: 79,
+            symbol: 'Au',
+            name: 'Алтын',
+            name_en: 'Gold',
+            category: 'Көшпелі метал',
+            group: 11,
+            period: 6,
+            atomic_mass: 196.967,
+            density: 19.3,
+            melting_point: 1064.18,
+            boiling_point: 2970,
+            description: 'Алтын — асыл металл, зергерлік бұйымдарда қолданылады.',
+            electron_config: '[Xe] 6s¹ 4f¹⁴ 5d¹⁰',
+            discovered: 'Байырғы заман',
+            discoverer: 'Белгісіз'
+        }];
+
+        function loadPeriodicTable() {
+            const grid = document.getElementById('periodicGrid');
+            const loader = document.getElementById('elementsLoader');
+
+            loader.style.display = 'block';
+            grid.innerHTML = '';
+
+            setTimeout(() => {
+                chemistryElements.forEach(element => {
+                    const card = document.createElement('div');
+                    card.className = 'element-card chemistry-element hover-glow';
+                    card.innerHTML = `
+                        <div class="element-number">${element.number}</div>
+                        <div class="element-symbol">${element.symbol}</div>
+                        <div class="element-name">${element.name}</div>
+                        <div class="element-category">${element.category}</div>
+                    `;
+
+                    card.onclick = () => showElementModal(element);
+                    grid.appendChild(card);
+                });
+
+                loader.style.display = 'none';
+
+                // Іздеу функциясын қосу
+                document.getElementById('searchElements').addEventListener('input', function(e) {
+                    const searchTerm = e.target.value.toLowerCase();
+                    filterElementsBySearch(searchTerm);
+                });
+
+            }, 1000);
+        }
+
+        function showElementModal(element) {
+            const modal = document.getElementById('elementModal');
+            const name = document.getElementById('modalElementName');
+            const symbol = document.getElementById('modalElementSymbol');
+            const details = document.getElementById('elementDetails');
+            const desc = document.getElementById('modalElementDesc');
+
+            name.textContent = `${element.name} (${element.name_en})`;
+            symbol.textContent = `Атомдық нөмірі: ${element.number} | Символ: ${element.symbol}`;
+
+            // Детальдарды көрсету
+            details.innerHTML = `
+                <div class="detail-card">
+                    <h4><i class="fas fa-atom"></i> Негізгі ақпарат</h4>
+                    <div class="detail-item">
+                        <span>Топ:</span>
+                        <span>${element.group}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span>Период:</span>
+                        <span>${element.period}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span>Категория:</span>
+                        <span>${element.category}</span>
+                    </div>
+                </div>
+                <div class="detail-card">
+                    <h4><i class="fas fa-weight"></i> Физикалық қасиеттер</h4>
+                    <div class="detail-item">
+                        <span>Атомдық масса:</span>
+                        <span>${element.atomic_mass} а.е.м.</span>
+                    </div>
+                    <div class="detail-item">
+                        <span>Тығыздық:</span>
+                        <span>${element.density} г/см³</span>
+                    </div>
+                    <div class="detail-item">
+                        <span>Балқу температурасы:</span>
+                        <span>${element.melting_point} °C</span>
+                    </div>
+                </div>
+                <div class="detail-card">
+                    <h4><i class="fas fa-flask"></i> Қосымша ақпарат</h4>
+                    <div class="detail-item">
+                        <span>Электрондық конфигурация:</span>
+                        <span>${element.electron_config}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span>Ашылған жылы:</span>
+                        <span>${element.discovered}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span>Ашқан ғалым:</span>
+                        <span>${element.discoverer}</span>
+                    </div>
+                </div>
+            `;
+
+            // Сипаттаманы көрсету
+            desc.innerHTML = `
+                <h3><i class="fas fa-info-circle"></i> Сипаттама</h3>
+                <p>${element.description}</p>
+                ${currentUser ? `
+                    <button class="btn" onclick="markElementAsStudied(${element.id})" style="margin-top: 20px;">
+                        <i class="fas fa-check"></i> Зерттелді деп белгілеу
+                    </button>
+                ` : ''}
+            `;
+            
+            modal.style.display = 'flex';
+            
+            // Прогресті жаңарту
+            if (currentUser && !userProgress.elementsStudied.includes(element.id)) {
+                setTimeout(() => {
+                    showNotification(`${element.name} элементін зертдедіңіз! +10 ұпай`, 'success');
+                }, 500);
+            }
+        }
+
+        function markElementAsStudied(elementId) {
+            if (!userProgress.elementsStudied.includes(elementId)) {
+                userProgress.elementsStudied.push(elementId);
+                userProgress.totalPoints += 10;
+                localStorage.setItem('userProgress', JSON.stringify(userProgress));
+                
+                if (currentUser) {
+                    currentUser.points = (currentUser.points || 0) + 10;
+                    localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                }
+                
+                showNotification('Элемент зерттелді! +10 ұпай', 'success');
+                updateProfileStats();
+            }
+        }
+
+        function filterElements(category) {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Фильтрлеу логикасы
+            // Бұл жерде нақты фильтрлеу қосылады
+        }
+
+        function filterElementsBySearch(searchTerm) {
+            const cards = document.querySelectorAll('.element-card');
+            cards.forEach(card => {
+                const text = card.textContent.toLowerCase();
+                card.style.display = text.includes(searchTerm) ? 'block' : 'none';
+            });
+        }
+
+        // ===============================
+        // ТЕОРИЯ ЖҮЙЕСІ
+        // ===============================
+        const theoryContent = {
+            basic: {
+                title: 'Негізгі химиялық ұғымдар',
+                content: `
+                    <div class="theory-card">
+                        <h3><i class="fas fa-atom"></i> Атом</h3>
+                        <p>Атом — химиялық элементтің ең кіші бөлшегі. Ол протондар, нейтрондар және электрондардан тұрады.</p>
+                        <div class="formula-box">
+                            Атом = Ядро (протондар + нейтрондар) + Электрондар
+                        </div>
+                    </div>
+                    
+                    <div class="theory-card">
+                        <h3><i class="fas fa-magnet"></i> Молекула</h3>
+                        <p>Молекула — атомдардың тұрақты байланысқан жүйесі. Химиялық байланыстар арқылы құрылады.</p>
+                        <div class="formula-box">
+                            H₂O - Су молекуласы<br>
+                            CO₂ - Көмірқышқыл газы<br>
+                            NaCl - Натрий хлориды
+                        </div>
+                    </div>
+                    
+                    <div class="theory-card">
+                        <h3><i class="fas fa-balance-scale"></i> Зат мөлшері</h3>
+                        <p>Зат мөлшері (n) — заттың құрылымдық бөлшектерінің санын сипаттайтын физикалық шама.</p>
+                        <div class="formula-box">
+                            n = m / M<br>
+                            мұндағы:<br>
+                            n - зат мөлшері (моль)<br>
+                            m - масса (г)<br>
+                            M - молярлық масса (г/моль)
+                        </div>
+                    </div>
+                `
+            },
+            atoms: {
+                title: 'Атом құрылымы',
+                content: `
+                    <div class="theory-card">
+                        <h3><i class="fas fa-star"></i> Атом ядросы</h3>
+                        <p>Атом ядросы — атомның орталық бөлігі, протондар мен нейтрондардан тұрады.</p>
+                        <ul>
+                            <li><strong>Протондар:</strong> Оң зарядты, массасы 1 а.е.м.</li>
+                            <li><strong>Нейтрондар:</strong> Зарядсыз, массасы 1 а.е.м.</li>
+                            <li><strong>Электрондар:</strong> Тері зарядты, ядро айналасында қозғалады.</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="theory-card">
+                        <h3><i class="fas fa-globe"></i> Электрондық қабаттар</h3>
+                        <p>Электрондар ядро айналасында белгілі орбитальдарда қозғалады.</p>
+                        <div class="formula-box">
+                            Электрондық конфигурация: 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ ...
+                        </div>
+                    </div>
+                `
+            },
+            bonds: {
+                title: 'Химиялық байланыстар',
+                content: `
+                    <div class="theory-card">
+                        <h3><i class="fas fa-link"></i> Коваленттік байланыс</h3>
+                        <p>Электрондардың ортақ пайдалануы арқылы түзілетін байланыс.</p>
+                        <div class="formula-box">
+                            H · + · H → H:H (H₂)<br>
+                            Байланыс энергиясы: 436 кДж/моль
+                        </div>
+                    </div>
+                    
+                    <div class="theory-card">
+                        <h3><i class="fas fa-exchange-alt"></i> Иондық байланыс</h3>
+                        <p>Иондар арасындағы электрстатикалық тартылыс.</p>
+                        <div class="formula-box">
+                            Na⁺ + Cl⁻ → NaCl<br>
+                            Байланыс энергиясы: 787 кДж/моль
+                        </div>
+                    </div>
+                `
+            }
+        };
+
+        function loadTheoryContent() {
+            showTheory('basic');
+        }
+
+        function showTheory(topic) {
+            const content = theoryContent[topic];
+            const container = document.getElementById('theoryContent');
+            const tabs = document.querySelectorAll('.theory-tab');
+            
+            tabs.forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            if (content) {
+                container.innerHTML = `
+                    <h3 style="color: var(--primary); margin-bottom: 30px;">${content.title}</h3>
+                    ${content.content}
+                `;
+            }
+        }
+
+        // ===============================
+        // ТЕСТ ЖҮЙЕСІ
+        // ===============================
+        const testQuestions = {
+            easy: [
+                {
+                    id: 1,
+                    question: "Судың химиялық формуласы қандай?",
+                    options: [
+                        { id: 'A', text: "H₂O" },
+                        { id: 'B', text: "CO₂" },
+                        { id: 'C', text: "NaCl" },
+                        { id: 'D', text: "O₂" }
+                    ],
+                    correct: 'A'
+                },
+                {
+                    id: 2,
+                    question: "Ауаның негізгі құрамы қандай газ?",
+                    options: [
+                        { id: 'A', text: "Азот" },
+                        { id: 'B', text: "Оттек" },
+                        { id: 'C', text: "Көмірқышқыл газы" },
+                        { id: 'D', text: "Сутек" }
+                    ],
+                    correct: 'A'
+                },
+                {
+                    id: 3,
+                    question: "Тұздың химиялық формуласы қандай?",
+                    options: [
+                        { id: 'A', text: "NaCl" },
+                        { id: 'B', text: "H₂O" },
+                        { id: 'C', text: "CO₂" },
+                        { id: 'D', text: "HCl" }
+                    ],
+                    correct: 'A'
+                },
+                {
+                    id: 4,
+                    question: "Көмірқышқыл газының формуласы қандай?",
+                    options: [
+                        { id: 'A', text: "CO₂" },
+                        { id: 'B', text: "CO" },
+                        { id: 'C', text: "CH₄" },
+                        { id: 'D', text: "O₂" }
+                    ],
+                    correct: 'A'
+                },
+                {
+                    id: 5,
+                    question: "Қандай элемент оттың химиялық белгісі?",
+                    options: [
+                        { id: 'A', text: "O" },
+                        { id: 'B', text: "H" },
+                        { id: 'C', text: "C" },
+                        { id: 'D', text: "N" }
+                    ],
+                    correct: 'A'
+                }
+            ],
+            medium: [
+                {
+                    id: 1,
+                    question: "Қай элемент органикалық химияның негізі болып саналады?",
+                    options: [
+                        { id: 'A', text: "Көміртек" },
+                        { id: 'B', text: "Сутек" },
+                        { id: 'C', text: "Оттек" },
+                        { id: 'D', text: "Азот" }
+                    ],
+                    correct: 'A'
+                },
+                {
+                    id: 2,
+                    question: "Протонның заряды қандай?",
+                    options: [
+                        { id: 'A', text: "Оң" },
+                        { id: 'B', text: "Теріс" },
+                        { id: 'C', text: "Нөл" },
+                        { id: 'D', text: "Айнымалы" }
+                    ],
+                    correct: 'A'
+                },
+                {
+                    id: 3,
+                    question: "Қандай байланыс электрондарды ортақ пайдалануға негізделген?",
+                    options: [
+                        { id: 'A', text: "Коваленттік" },
+                        { id: 'B', text: "Иондық" },
+                        { id: 'C', text: "Металдық" },
+                        { id: 'D', text: "Водородтық" }
+                    ],
+                    correct: 'A'
+                },
+                {
+                    id: 4,
+                    question: "pH шкаласы бойынша қышқылдық мән қандай?",
+                    options: [
+                        { id: 'A', text: "7-ден төмен" },
+                        { id: 'B', text: "7" },
+                        { id: 'C', text: "7-ден жоғары" },
+                        { id: 'D', text: "14" }
+                    ],
+                    correct: 'A'
+                },
+                {
+                    id: 5,
+                    question: "Атомдық нөмірі 6 болатын элемент қайсы?",
+                    options: [
+                        { id: 'A', text: "Көміртек" },
+                        { id: 'B', text: "Азот" },
+                        { id: 'C', text: "Оттек" },
+                        { id: 'D', text: "Бор" }
+                    ],
+                    correct: 'A'
+                }
+            ],
+            hard: [
+                {
+                    id: 1,
+                    question: "Көміртек атомының электрондық конфигурациясы қандай?",
+                    options: [
+                        { id: 'A', text: "1s² 2s² 2p²" },
+                        { id: 'B', text: "1s² 2s² 2p⁶" },
+                        { id: 'C', text: "1s² 2s¹" },
+                        { id: 'D', text: "1s² 2s² 2p⁶ 3s¹" }
+                    ],
+                    correct: 'A'
+                },
+                {
+                    id: 2,
+                    question: "Көлемі 22,4 литр болатын кез келген газдың қалыпты жағдайдағы зат мөлшері қанша?",
+                    options: [
+                        { id: 'A', text: "1 моль" },
+                        { id: 'B', text: "2 моль" },
+                        { id: 'C', text: "0,5 моль" },
+                        { id: 'D', text: "22,4 моль" }
+                    ],
+                    correct: 'A'
+                },
+                {
+                    id: 3,
+                    question: "Авогадро тұрақтысының мәні қанша?",
+                    options: [
+                        { id: 'A', text: "6,02 × 10²³" },
+                        { id: 'B', text: "6,02 × 10²²" },
+                        { id: 'C', text: "6,02 × 10²⁴" },
+                        { id: 'D', text: "6,02 × 10²¹" }
+                    ],
+                    correct: 'A'
+                },
+                {
+                    id: 4,
+                    question: "Күкірт қышқылының формуласы қандай?",
+                    options: [
+                        { id: 'A', text: "H₂SO₄" },
+                        { id: 'B', text: "HCl" },
+                        { id: 'C', text: "HNO₃" },
+                        { id: 'D', text: "H₃PO₄" }
+                    ],
+                    correct: 'A'
+                },
+                {
+                    id: 5,
+                    question: "Көміртегінің изотоптарының арасындағы негізгі айырмашылық неде?",
+                    options: [
+                        { id: 'A', text: "Нейтрондар саны" },
+                        { id: 'B', text: "Протондар саны" },
+                        { id: 'C', text: "Электрондар саны" },
+                        { id: 'D', text: "Заряды" }
+                    ],
+                    correct: 'A'
+                }
+            ]
+        };
+
+        let currentTest = {
+            difficulty: null,
+            questions: [],
+            userAnswers: {},
+            isSubmitted: false
+        };
+
+        function showTest(difficulty) {
+            currentTest = {
+                difficulty: difficulty,
+                questions: [...testQuestions[difficulty]],
+                userAnswers: {},
+                isSubmitted: false
+            };
+            
+            // Тест карточкаларын жасыру
+            document.querySelector('.test-cards').style.display = 'none';
+            
+            // Тест сұрақтарын көрсету
+            const container = document.getElementById('testQuestionsContainer');
+            container.style.display = 'block';
+            
+            renderTestQuestions();
+            
+            // Жоғарғы жаққа айналу
+            window.scrollTo({
+                top: container.offsetTop - 100,
+                behavior: 'smooth'
+            });
+        }
+
+        function renderTestQuestions() {
+            const container = document.getElementById('testQuestionsContainer');
+            const difficultyName = currentTest.difficulty === 'easy' ? 'Бастапқы' : 
+                                  currentTest.difficulty === 'medium' ? 'Орташа' : 'Күрделі';
+            
+            container.innerHTML = `
+                <div style="margin-bottom: 40px;">
+                    <h3 style="color: var(--primary); margin-bottom: 10px;">Тест: ${difficultyName} деңгей</h3>
+                    <p style="color: #64748b;">${currentTest.questions.length} сұрақ</p>
+                </div>
+                
+                <form id="testForm">
+                    ${currentTest.questions.map((q, index) => `
+                        <div class="test-question-item">
+                            <div class="question-text">
+                                ${index + 1}. ${q.question}
+                            </div>
+                            <div class="question-options">
+                                ${q.options.map(option => `
+                                    <div class="question-option ${currentTest.userAnswers[q.id] === option.id ? 'selected' : ''}" 
+                                         onclick="selectAnswer(${q.id}, '${option.id}')">
+                                        <div class="option-letter">${option.id}</div>
+                                        <div>${option.text}</div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `).join('')}
+                    
+                    <div class="test-submit-container">
+                        <div class="test-submit-title">Тесті аяқтаңыз</div>
+                        <div class="test-submit-description">
+                            Барлық сұрақтарға жауап бергеннен кейін тексеру үшін жіберіңіз
+                        </div>
+                        <button type="button" class="test-submit-btn" onclick="submitTest()" ${Object.keys(currentTest.userAnswers).length < currentTest.questions.length ? 'disabled' : ''}>
+                            <i class="fas fa-paper-plane"></i> Тестті жіберу
+                        </button>
+                        <p style="margin-top: 15px; opacity: 0.8; font-size: 14px;">
+                            ${Object.keys(currentTest.userAnswers).length}/${currentTest.questions.length} сұраққа жауап берілді
+                        </p>
+                    </div>
+                </form>
+                
+                <div style="text-align: center; margin-top: 30px;">
+                    <button class="btn btn-outline" onclick="returnToTestCards()">
+                        <i class="fas fa-arrow-left"></i> Тесттерге оралу
+                    </button>
+                </div>
+            `;
+            
+            // Жіберу түймесін жаңарту
+            updateSubmitButton();
+        }
+
+        function selectAnswer(questionId, answerId) {
+            currentTest.userAnswers[questionId] = answerId;
+            
+            // Сәйкес опцияны таңдалған етіп белгілеу
+            const questionElement = event.target.closest('.test-question-item');
+            if (questionElement) {
+                questionElement.querySelectorAll('.question-option').forEach(option => {
+                    option.classList.remove('selected');
+                });
+                event.target.closest('.question-option').classList.add('selected');
+            }
+            
+            updateSubmitButton();
+        }
+
+        function updateSubmitButton() {
+            const submitBtn = document.querySelector('.test-submit-btn');
+            const answeredCount = Object.keys(currentTest.userAnswers).length;
+            const totalQuestions = currentTest.questions.length;
+            
+            if (submitBtn) {
+                submitBtn.disabled = answeredCount < totalQuestions;
+                submitBtn.innerHTML = answeredCount < totalQuestions ? 
+                    `<i class="fas fa-paper-plane"></i> ${answeredCount}/${totalQuestions} сұраққа жауап берілді` :
+                    `<i class="fas fa-paper-plane"></i> Тестті жіберу`;
+                
+                // Санды жаңарту
+                const counter = document.querySelector('.test-submit-container p');
+                if (counter) {
+                    counter.textContent = `${answeredCount}/${totalQuestions} сұраққа жауап берілді`;
+                }
+            }
+        }
+
+        function submitTest() {
+            if (currentTest.isSubmitted) return;
+            
+            currentTest.isSubmitted = true;
+            
+            // Нәтижені есептеу
+            let correctAnswers = 0;
+            currentTest.questions.forEach(q => {
+                if (currentTest.userAnswers[q.id] === q.correct) {
+                    correctAnswers++;
+                }
+            });
+            
+            const percentage = Math.round((correctAnswers / currentTest.questions.length) * 100);
+            const difficultyName = currentTest.difficulty === 'easy' ? 'Бастапқы' : 
+                                  currentTest.difficulty === 'medium' ? 'Орташа' : 'Күрделі';
+            
+            // Нәтижені көрсету
+            const container = document.getElementById('testQuestionsContainer');
+            container.innerHTML = `
+                <div style="text-align: center; padding: 40px;">
+                    <div style="font-size: 80px; color: var(--primary); margin-bottom: 20px;">
+                        ${correctAnswers}/${currentTest.questions.length}
+                    </div>
+                    
+                    <h3 style="margin-bottom: 10px;">Тест аяқталды!</h3>
+                    <p style="font-size: 24px; color: var(--primary); margin: 20px 0;">${percentage}%</p>
+                    
+                    <div style="background: ${percentage >= 80 ? '#d1fae5' : percentage >= 60 ? '#fef3c7' : '#fee2e2'}; 
+                                 padding: 20px; border-radius: 15px; margin: 30px 0;">
+                        <h4 style="color: ${percentage >= 80 ? '#065f46' : percentage >= 60 ? '#92400e' : '#991b1b'}; margin-bottom: 10px;">
+                            ${percentage >= 80 ? '🎉 Тамаша!' : percentage >= 60 ? '👍 Жақсы!' : '📚 Жақсарту керек!'}
+                        </h4>
+                        <p style="color: #4b5563;">
+                            ${percentage >= 80 ? 'Сіз химиядан өте жақсы түсінесіз!' :
+                              percentage >= 60 ? 'Жақсы нәтиже, бірақ әлі де жетілуі мүмін.' :
+                              'Көбірек оқып, тағы сынаңыз.'}
+                        </p>
+                    </div>
+                    
+                    <!-- Әрбір сұрақтың дұрыс жауабы -->
+                    <div style="text-align: left; margin-top: 40px;">
+                        <h4 style="color: var(--primary); margin-bottom: 20px;">
+                            <i class="fas fa-list-check"></i> Әрбір сұрақтың дұрыс жауабы:
+                        </h4>
+                        
+                        ${currentTest.questions.map((q, index) => {
+                            const userAnswer = currentTest.userAnswers[q.id];
+                            const isCorrect = userAnswer === q.correct;
+                            const correctOption = q.options.find(opt => opt.id === q.correct);
+                            const userOption = q.options.find(opt => opt.id === userAnswer);
+                            
+                            return `
+                                <div style="background: ${isCorrect ? '#d1fae5' : '#fee2e2'}; 
+                                             padding: 15px; border-radius: 10px; margin-bottom: 15px;">
+                                    <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                        <strong>${index + 1}. ${q.question}</strong>
+                                        <span style="color: ${isCorrect ? '#065f46' : '#991b1b'};">
+                                            ${isCorrect ? '✅ Дұрыс' : '❌ Қате'}
+                                        </span>
+                                    </div>
+                                    <div style="color: #4b5563;">
+                                        <strong>Сіздің жауабыңыз:</strong> ${userOption ? userOption.text : 'Жауап берілмеді'}<br>
+                                        <strong>Дұрыс жауап:</strong> ${correctOption.text}
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                    
+                    <div style="margin-top: 40px;">
+                        <button class="btn" onclick="showTest('${currentTest.difficulty}')" style="margin-right: 10px;">
+                            <i class="fas fa-redo"></i> Тағы сынау
+                        </button>
+                        <button class="btn btn-outline" onclick="returnToTestCards()">
+                            <i class="fas fa-home"></i> Тесттер бетіне оралу
+                        </button>
+                    </div>
+                    
+                    ${currentUser ? `
+                        <div style="margin-top: 30px; padding: 20px; background: #f8fafc; border-radius: 10px;">
+                            <p style="color: var(--primary);">
+                                <i class="fas fa-star"></i> Сіз ${correctAnswers * 10} ұпай жинадыңыз!
+                            </p>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+            
+            // Прогресті жаңарту
+            if (currentUser) {
+                userProgress.quizScores.push({
+                    date: new Date().toISOString(),
+                    difficulty: currentTest.difficulty,
+                    score: correctAnswers,
+                    total: currentTest.questions.length
+                });
+                
+                userProgress.totalPoints += correctAnswers * 10;
+                localStorage.setItem('userProgress', JSON.stringify(userProgress));
+                
+                currentUser.points = (currentUser.points || 0) + (correctAnswers * 10);
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                
+                updateProfileStats();
+                
+                showNotification(`${difficultyName} деңгейінде ${correctAnswers}/${currentTest.questions.length} сұраққа дұрыс жауап бердіңіз! +${correctAnswers * 10} ұпай`, 'success');
+            }
+        }
+
+        function returnToTestCards() {
+            // Тест сұрақтарын жасыру
+            document.getElementById('testQuestionsContainer').style.display = 'none';
+            
+            // Тест карточкаларын қайта көрсету
+            document.querySelector('.test-cards').style.display = 'grid';
+            
+            // Жоғарғы жаққа айналу
+            window.scrollTo({
+                top: document.querySelector('.test-section').offsetTop - 100,
+                behavior: 'smooth'
+            });
+        }
+
+        function loadTestPage() {
+            // Тест сұрақтарын жасыру
+            document.getElementById('testQuestionsContainer').style.display = 'none';
+            
+            // Тест карточкаларын көрсету
+            document.querySelector('.test-cards').style.display = 'grid';
+        }
+
+        // ===============================
+        // ПРОФИЛЬ ЖҮЙЕСІ
+        // ===============================
+        function loadProfilePage() {
+            updateProfileStats();
+            
+            // Егер пайдаланушы тіркелмеген болса
+            if (!currentUser) {
+                document.getElementById('profileBody').innerHTML = `
+                    <div style="text-align: center; padding: 50px;">
+                        <h3 style="color: var(--primary); margin-bottom: 20px;">Тіркелмеген пайдаланушы</h3>
+                        <p>Жеке кабинетке кіру үшін тіркеліңіз немесе кіріңіз.</p>
+                        <div class="btn-group" style="margin-top: 30px;">
+                            <button class="btn" onclick="openModal('loginModal')">
+                                <i class="fas fa-sign-in-alt"></i> Кіру
+                            </button>
+                            <button class="btn btn-outline" onclick="openModal('registerModal')">
+                                <i class="fas fa-user-plus"></i> Тіркелу
+                            </button>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+            
+            updateProfileUI();
+            createProgressChart();
+        }
+
+        function updateProfileUI() {
+            document.getElementById('profileUserName').textContent = currentUser.name;
+            document.getElementById('profileUserEmail').textContent = currentUser.email;
+            document.getElementById('profileAvatar').innerHTML = `<i class="fas fa-user"></i>`;
+            
+            updateProfileStats();
+        }
+
+        function updateProfileStats() {
+            const statsContainer = document.getElementById('profileStats');
+            if (!statsContainer) return;
+            
+            const elementsStudied = userProgress.elementsStudied.length;
+            const quizzesTaken = userProgress.quizScores.length;
+            const totalPoints = userProgress.totalPoints;
+            const averageScore = quizzesTaken > 0 ? 
+                Math.round(userProgress.quizScores.reduce((sum, q) => sum + (q.score / q.total), 0) / quizzesTaken * 100) : 0;
+            
+            statsContainer.innerHTML = `
+                <div class="stat-item gradient-1">
+                    <div class="stat-value">${elementsStudied}</div>
+                    <div class="stat-label">Зерттелген элементтер</div>
+                </div>
+                <div class="stat-item gradient-2">
+                    <div class="stat-value">${quizzesTaken}</div>
+                    <div class="stat-label">Орындалған тесттер</div>
+                </div>
+                <div class="stat-item gradient-3">
+                    <div class="stat-value">${totalPoints}</div>
+                    <div class="stat-label">Жалпы ұпай</div>
+                </div>
+                <div class="stat-item gradient-4">
+                    <div class="stat-value">${averageScore}%</div>
+                    <div class="stat-label">Орташа нәтиже</div>
+                </div>
+            `;
+            
+            // Соңғы белсенділікті көрсету
+            const activityContainer = document.getElementById('recentActivity');
+            if (activityContainer) {
+                const recentActivity = userProgress.quizScores.slice(-3).reverse();
+                activityContainer.innerHTML = `
+                    <h3 style="margin-bottom: 20px; color: var(--primary);">
+                        <i class="fas fa-history"></i> Соңғы белсенділік
+                    </h3>
+                    ${recentActivity.length > 0 ? recentActivity.map(activity => `
+                        <div style="background: #f8fafc; padding: 15px; border-radius: 10px; margin-bottom: 10px; border-left: 4px solid var(--primary);">
+                            <div style="display: flex; justify-content: space-between;">
+                                <strong>Тест: ${activity.difficulty === 'easy' ? 'Бастапқы' : activity.difficulty === 'medium' ? 'Орташа' : 'Күрделі'}</strong>
+                                <span style="color: #64748b;">${new Date(activity.date).toLocaleDateString('kk-KZ')}</span>
+                            </div>
+                            <div style="margin-top: 10px;">
+                                <span>Нәтиже: ${activity.score}/${activity.total} (${Math.round(activity.score/activity.total*100)}%)</span>
+                                <div style="height: 8px; background: #e2e8f0; border-radius: 4px; margin-top: 5px;">
+                                    <div style="width: ${activity.score/activity.total*100}%; height: 100%; background: linear-gradient(90deg, var(--primary), var(--secondary)); border-radius: 4px;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('') : '<p style="color: #64748b; text-align: center;">Әлі белсенділік жоқ</p>'}
+                `;
+            }
+        }
+
+        function createProgressChart() {
+            const ctx = document.getElementById('progressChart').getContext('2d');
+            
+            // Соңғы 7 күндегі белсенділік деректері
+            const labels = [];
+            const data = [];
+            
+            for (let i = 6; i >= 0; i--) {
+                const date = new Date();
+                date.setDate(date.getDate() - i);
+                const dateStr = date.toLocaleDateString('kk-KZ', { weekday: 'short' });
+                labels.push(dateStr);
+                
+                // Тест деректерін есептеу
+                const activities = userProgress.quizScores.filter(q => {
+                    const qDate = new Date(q.date);
+                    return qDate.toDateString() === date.toDateString();
+                });
+                
+                data.push(activities.length);
+            }
+            
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Күнделікті белсенділік',
+                        data: data,
+                        borderColor: '#4a6bff',
+                        backgroundColor: 'rgba(74, 107, 255, 0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4,
+                        pointBackgroundColor: '#4a6bff',
+                        pointRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'top'
+                        },
+                        tooltip: {
+                            mode: 'index',
+                            intersect: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                stepSize: 1
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // ===============================
+        // БАСТАПҚЫ БАПТАУЛАР
+        // ===============================
+        window.onload = function() {
+            // Аутентификацияны жаңарту
+            updateAuthUI();
+            
+            // Басты бетті көрсету
+            showPage('main');
+            
+            // Егер тіркелмеген болса, тіркелуді ұсыну
+            if (!currentUser) {
+                setTimeout(() => {
+                    const shouldRegister = confirm("ChemEdu-ге қош келдіңіз!\nТіркелу арқылы прогрессіңізді сақтай аласыз.\nТіркелгіңіз келе ме?");
+                    if (shouldRegister) {
+                        openModal('registerModal');
+                    }
+                }, 2000);
+            }
+        };
+    </script>
+</body>
+
+</html>
